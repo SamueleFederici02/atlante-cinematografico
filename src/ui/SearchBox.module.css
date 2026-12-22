@@ -1,0 +1,77 @@
+.search {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--edge) + env(safe-area-inset-top));
+  right: calc(var(--edge) + env(safe-area-inset-right));
+  width: 330px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel);
+  overflow: hidden;
+}
+@media (max-width: 899px) {
+  .search {
+    top: calc(10px + env(safe-area-inset-top));
+    right: 10px;
+    left: 10px;
+    width: auto;
+    background: #04070f;
+  }
+}
+.field {
+  display: flex;
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.search:focus-within {
+  border-color: var(--gold);
+}
+.field input::placeholder {
+  color: var(--muted);
+}
+.field button {
+  padding: 0 18px;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  cursor: pointer;
+}
+.search ul {
+  max-height: 46vh;
+  margin: 0;
+  padding: 4px 0 8px;
+  overflow-y: auto;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.search li {
+  padding: 8px 18px;
+  cursor: pointer;
+}
+.search li[aria-selected="true"],
+.search li:hover {
+  background: rgb(233 189 107 / 0.12);
+}
+.search li span,
+.search li small {
+  display: block;
+}
+.search li small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.search .empty {
+  color: var(--muted);
+  cursor: default;
+  background: none;
+}

@@ -1,0 +1,57 @@
+.labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.film,
+.favorite,
+.landmark,
+.person {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 18px;
+  color: #dcd8cf;
+  text-shadow: 0 0 4px #000, 0 0 8px #000, 0 1px 2px #000;
+  will-change: transform;
+  transition: opacity 0.25s;
+  animation: appear 0.25s;
+}
+.favorite {
+  color: #ffdc93;
+}
+.landmark {
+  color: #93a3d2;
+  font-variant-numeric: tabular-nums;
+}
+.person {
+  color: #f0cf95;
+  font-style: italic;
+}
+.marker {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid #e9bd6b;
+  border-radius: 50%;
+  will-change: transform;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film,
+  .favorite,
+  .landmark,
+  .person {
+    transition: none;
+    animation: none;
+  }
+}

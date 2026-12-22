@@ -1,0 +1,33 @@
+:root {
+  color-scheme: dark;
+  --ink: #f1e8d6;
+  --muted: #9a9cab;
+  --gold: #e9bd6b;
+  --panel: rgb(4 7 16 / 0.96);
+  --line: rgb(233 189 107 / 0.22);
+  --edge: 18px;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #000;
+  color: var(--ink);
+  font: 15px/1.45 "Instrument Sans Variable", system-ui, sans-serif;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

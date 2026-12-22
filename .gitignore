@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+# L'export contiene dati personali (profile.csv ha la tua email): mai nel repo.
+data/letterboxd/*
+!data/letterboxd/.gitkeep
+data/cache/
+data/da-correggere.json
+# Correzioni personali: valgono solo per i tuoi film.
+data/overrides.json
+IMPLEMENTATION_PLAN.pdf

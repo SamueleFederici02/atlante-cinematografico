@@ -1,0 +1,142 @@
+.app {
+  position: fixed;
+  inset: 0;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+}
+.sky canvas {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.sky canvas:active {
+  cursor: grabbing;
+}
+
+.header {
+  position: absolute;
+  top: calc(var(--edge) + env(safe-area-inset-top));
+  left: calc(var(--edge) + env(safe-area-inset-left));
+  pointer-events: none;
+  text-shadow: 0 0 6px #000, 0 0 14px #000;
+}
+/* Un velo scuro: ingrandendo, le stelle passano dietro al titolo. */
+.header::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: calc(130px + env(safe-area-inset-top));
+  background: linear-gradient(rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.6) 55%, transparent);
+}
+.header h1 {
+  margin: 0;
+  font: 400 clamp(27px, 3.4vw, 40px) / 1.05 "Italiana", serif;
+  color: var(--gold);
+}
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  margin-top: 10px;
+  padding: 0 14px 0 16px;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--gold);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.person span:not(.hidden) {
+  font-size: 20px;
+  line-height: 1;
+}
+@media (min-width: 900px) {
+  .person {
+    position: fixed;
+    top: 78px;
+    left: 300px;
+  }
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.header p {
+  margin: 6px 0 0;
+  max-width: 64vw;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.bar {
+  position: absolute;
+  right: calc(var(--edge) + env(safe-area-inset-right));
+  bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.actions,
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+.button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.button:hover {
+  border-color: var(--gold);
+}
+.active {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+@media (min-width: 900px) {
+  .bar {
+    width: max-content;
+    max-width: 480px;
+  }
+}
+@media (max-width: 899px) {
+  .bar {
+    left: calc(var(--edge) + env(safe-area-inset-left));
+  }
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .buttons .button {
+    flex: 1;
+    padding: 0 8px;
+  }
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
